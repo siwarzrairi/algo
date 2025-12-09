@@ -1,0 +1,57 @@
+ALGORITHM sentence
+VAR
+    str : STRING := "The best in the world."; // Example sentence
+    i : INTEGER;
+    counter_character : INTEGER;
+    counter_word : INTEGER;
+    counter_vowels : INTEGER;
+    vowels : ARRAY_OF_CHAR = ['a', 'e', 'i', 'u', 'o'];
+BEGIN
+    i:= 0;
+    counter_character := 0;
+    counter_word := 1;
+    counter_vowels := 0;
+
+    // Read the sentence character by character until a point
+    REPEAT
+        Write("Enter a character: ")     
+        Read(str[i])
+        i := i + 1
+    UNTIL (str[i-1] = ".")
+
+
+
+    // Loop counts the number of caracters
+    FOR ( i = 0 ; i <= str.length-1 ; i++ )  DO  
+        IF (str[i] !=  " " OR str[i] != ".") THEN
+            counter_character = counter_character + 1       "The best in the world." 17
+        END_IF
+    END_FOR
+
+    Write("The number of character is : ", counter_character)
+
+
+
+    // Loop counts the number of words
+    FOR i in str  DO                         "The best in the world.";   
+        IF ( str[i] = " " ) THEN
+            counter_word = counter_word + 1 ;     2   3   4   5
+        END_IF
+    END_FOR
+
+    Write("The number of words is : ", counter_word)
+
+
+
+    // Loop counts the number of vowels
+
+    FOR ( i=0; i <= str.length-1 ; i++ )  DO
+        IF (str[i] in vowels) THEN
+            counter_vowels = counter_vowels + 1
+        END_IF
+    END_FOR
+
+    Write("The number of vowels is : ", counter_vowels)
+
+
+END
